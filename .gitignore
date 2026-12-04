@@ -20,3 +20,13 @@ SETUP.md
 
 # Kunci jawaban celah untuk dosen (tidak dipublikasikan)
 docs/VULNERABILITIES.md
+
+# Laravel - file sementara dan hasil generate
+/garuda-hub-laravel/vendor/
+/garuda-hub-laravel/node_modules/
+/garuda-hub-laravel/bootstrap/cache/*.php
+/garuda-hub-laravel/storage/framework/cache/data/*
+/garuda-hub-laravel/storage/framework/sessions/*
+/garuda-hub-laravel/storage/framework/views/*
+/garuda-hub-laravel/storage/logs/*
+/garuda-hub-laravel/database/*.sqlite
