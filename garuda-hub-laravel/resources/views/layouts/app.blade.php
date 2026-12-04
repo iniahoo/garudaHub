@@ -120,7 +120,29 @@
     <nav>
         <a href="{{ route('projects.index') }}">Daftar Proyek</a>
         <a href="{{ route('bids.index') }}">Daftar Penawaran</a>
+
+        @auth
+            <span>Login sebagai: {{ Auth::user()->nama }}</span>
+
+            <form action="{{ route('logout') }}" method="POST" style="display: inline;">
+                @csrf
+                <button type="submit">Logout</button>
+            </form>
+        @endauth
     </nav>
+</header>
+
+@auth
+    <span>Login sebagai: {{ Auth::user()->nama }}</span>
+
+    <form action="{{ route('logout') }}" method="POST" style="display: inline;">
+        @csrf
+        <button type="submit">Logout</button>
+    </form>
+@endauth
+```
+
+\</nav>
 </header>
 
 <main>

@@ -10,6 +10,7 @@
 
     <p><strong>Klien:</strong> {{ $project->client->nama }}</p>
 
+    {{-- NIM: 252410102095 - Output deskripsi menggunakan Blade escaping untuk mencegah XSS --}}
     <p><strong>Deskripsi:</strong></p>
     <p>{{ $project->deskripsi }}</p>
 
