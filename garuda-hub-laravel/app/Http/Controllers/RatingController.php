@@ -10,6 +10,7 @@ class RatingController extends Controller
     public function store(Request $request, Bid $bid)
     {
         $request->validate([
+            // Validasi rating dari klien sebelum disimpan.
             'rating' => 'required|integer|min:1|max:5',
             'komentar' => 'nullable|string|max:1000',
         ]);
