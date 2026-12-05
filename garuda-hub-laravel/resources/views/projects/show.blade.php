@@ -46,6 +46,37 @@
             @if ($bid->is_winner)
                 <strong style="color: green;">Penawaran Terpilih</strong>
             @endif
+            
+            @if ($bid->is_winner && Auth::id() === $project->client_id)
+    <hr>
+
+    <h4>Berikan Rating Developer</h4>
+
+    @if ($bid->rating)
+        <p>Rating saat ini: {{ $bid->rating->rating }}/5 ⭐</p>
+        <p>Komentar: {{ $bid->rating->komentar ?? '-' }}</p>
+    @else
+        <form action="{{ route('ratings.store', $bid->id) }}" method="POST">
+            @csrf
+
+            <label for="rating">Rating (1–5 bintang)</label>
+            <select name="rating" id="rating" required>
+                <option value="">Pilih Rating</option>
+                <option value="1">1 Bintang</option>
+                <option value="2">2 Bintang</option>
+                <option value="3">3 Bintang</option>
+                <option value="4">4 Bintang</option>
+                <option value="5">5 Bintang</option>
+            </select>
+
+            <label for="komentar">Komentar</label>
+            <textarea name="komentar" id="komentar"></textarea>
+
+            <button type="submit" class="btn">Kirim Rating</button>
+        </form>
+    @endif
+@endif
+
         </div>
     @empty
         <p>Belum ada penawaran untuk proyek ini.</p>

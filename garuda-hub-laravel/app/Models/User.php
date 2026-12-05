@@ -23,7 +23,7 @@ class User extends Authenticatable
     }
 
     // Relasi: satu user dapat memiliki banyak proyek
-    public function projects(): HasMany
+        public function projects(): HasMany
     {
         return $this->hasMany(Project::class, 'client_id');
     }

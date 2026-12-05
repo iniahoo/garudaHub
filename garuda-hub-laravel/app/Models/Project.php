@@ -29,7 +29,7 @@ class Project extends Model
     }
 
     // Relasi: proyek dimiliki oleh satu klien
-    public function client(): BelongsTo
+        public function client(): BelongsTo
     {
         return $this->belongsTo(User::class, 'client_id');
     }

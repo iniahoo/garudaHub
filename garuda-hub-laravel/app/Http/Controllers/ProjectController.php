@@ -49,9 +49,9 @@ class ProjectController extends Controller
     // Menampilkan detail proyek
     public function show(Project $project)
     {
-        $project->load(['client', 'bids.developer']);
+    $project->load(['client', 'bids.developer', 'bids.rating']);
 
-        return view('projects.show', compact('project'));
+    return view('projects.show', compact('project'));
     }
 
     // Menampilkan form edit proyek

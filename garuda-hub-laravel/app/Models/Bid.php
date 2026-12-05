@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Bid extends Model
 {
@@ -26,7 +27,7 @@ class Bid extends Model
     }
 
     // Relasi: penawaran dimiliki oleh satu proyek
-    public function project(): BelongsTo
+     public function project(): BelongsTo
     {
         return $this->belongsTo(Project::class, 'project_id');
     }
@@ -35,5 +36,10 @@ class Bid extends Model
     public function developer(): BelongsTo
     {
         return $this->belongsTo(User::class, 'developer_id');
+    }
+
+    public function rating(): HasOne
+    {
+    return $this->hasOne(Rating::class);
     }
 }
